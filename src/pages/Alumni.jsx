@@ -61,7 +61,7 @@ const alumniData = [
 
 const AlumniCard = ({ alumni }) => {
   return (
-    <div className="alumni-card">
+    <article className="alumni-card">
       <div className="alumni-left">
         <img src={alumni.image} alt={alumni.name} />
         <h2>{alumni.name}</h2>
@@ -80,17 +80,19 @@ const AlumniCard = ({ alumni }) => {
           ))}
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 
 const Alumni = () => {
   return (
     <div className="alumni-page">
-      <h1>Our Alumni</h1>
-      <p className="subtitle">
-        Proud results of our students from Sharda Tutorial
-      </p>
+      <header className="alumni-header">
+        <h1 className="type-title1 text-label">Our Alumni</h1>
+        <p className="alumni-subtitle">
+          Proud results of our students from Sharda Tutorial
+        </p>
+      </header>
 
       <div className="alumni-container">
         {alumniData.map((alumni, index) => (

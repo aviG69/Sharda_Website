@@ -13,50 +13,32 @@ export default function Batches() {
   ];
 
   return (
-    <div>
-      <h1>Our Batches</h1>
-      <p style={{ marginTop: "12px", maxWidth: "700px", marginBottom: "30px" }}>
-        Explore our carefully organized batches for different grade levels. Each batch is designed to provide focused attention and optimal learning outcomes.
-      </p>
+    <div className="batches-page">
+      <header className="batches-header">
+        <h1 className="type-title1 text-label mb-3">Our Batches</h1>
+        <p className="type-body text-secondary max-w-3xl mx-auto">
+          Explore our carefully organized batches for different grade levels. Each batch is
+          designed to provide focused attention and optimal learning outcomes.
+        </p>
+      </header>
 
-      <div className="grid">
+      <div className="grid batches-grid">
         {batches.map((batch, index) => (
-          index < 8 && (
-            <div key={index} className="card">
-              <h3 style={{ color: "#1224c7" }}>Grade {batch.grade}</h3>
-              <h4 style={{ marginTop: "10px" }}>{batch.batchName}</h4>
-              <p style={{ marginTop: "12px" }}>
-                <strong>Time:</strong> {batch.time}
-              </p>
-              <p>
-                <strong>Capacity:</strong> {batch.capacity}
-              </p>
-            </div>
-          )
+          <article key={index} className="card batch-card">
+            <h3 className="text-blue">Grade {batch.grade}</h3>
+            <h4>{batch.batchName}</h4>
+            <p>
+              <strong>Time:</strong> {batch.time}
+            </p>
+            <p>
+              <strong>Capacity:</strong> {batch.capacity}
+            </p>
+          </article>
         ))}
       </div>
 
-      <div style={{ display: "flex", justifyContent: "center", gap: "20px", marginTop: "30px" }}>
-        {batches.map((batch, index) => (
-          index >= 8 && (
-            <div key={index} className="card" style={{ width: "calc(50% - 10px)", maxWidth: "400px" }}>
-              <h3 style={{ color: "#1224c7" }}>Grade {batch.grade}</h3>
-              <h4 style={{ marginTop: "10px" }}>{batch.batchName}</h4>
-              <p style={{ marginTop: "12px" }}>
-                <strong>Time:</strong> {batch.time}
-              </p>
-              <p>
-                <strong>Capacity:</strong> {batch.capacity}
-              </p>
-            </div>
-          )
-        ))}
-      </div>
-
-      <div style={{ textAlign: "center", marginTop: "40px" }}>
-        <button className="learn-more-btn">
-          Learn More
-        </button>
+      <div className="batches-cta">
+        <button className="btn-tertiary">Learn More</button>
       </div>
     </div>
   );
